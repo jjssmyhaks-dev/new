@@ -1,0 +1,15 @@
+{
+  "name": "odisha-vastu-build-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Home Planning and Estimation Platform for Odisha contractors, builders, engineers, and architects",
+  "scripts": {
+    "dev:geometry": "python3 -m uvicorn main:app --host 0.0.0.0 --port 8000 --app-dir services/geometry",
+    "dev:api": "npm --prefix services/api run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "test:api": "npm --prefix services/api test",
+    "test:geometry": "python3 -m pytest services/geometry/tests",
+    "build:web": "npm --prefix apps/web run build",
+    "openapi": "npm --prefix services/api run openapi"
+  }
+}

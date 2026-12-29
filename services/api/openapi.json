@@ -1,0 +1,276 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Odisha AI Home Planning & Estimation API",
+    "version": "1.0.0",
+    "description": "REST API under /api/v1. Money in whole paise, lengths in millimetres, times in UTC."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/me": {
+      "get": {
+        "summary": "User, account, plan and limits"
+      }
+    },
+    "/accounts": {
+      "post": {
+        "summary": "Create business profile after sign-up"
+      }
+    },
+    "/accounts/current": {
+      "patch": {
+        "summary": "Update name, logo, district, GSTIN"
+      }
+    },
+    "/usage": {
+      "get": {
+        "summary": "Projects, chat edits and AI use this month"
+      }
+    },
+    "/locations": {
+      "get": {
+        "summary": "Odisha districts, towns and villages"
+      }
+    },
+    "/projects": {
+      "get": {
+        "summary": "List projects"
+      },
+      "post": {
+        "summary": "Create project with plot, floors, building type, rooms, Vastu mode"
+      }
+    },
+    "/projects/{id}": {
+      "get": {
+        "summary": "Read one project"
+      },
+      "patch": {
+        "summary": "Change project inputs"
+      },
+      "delete": {
+        "summary": "Archive project"
+      }
+    },
+    "/projects/{id}/photos": {
+      "post": {
+        "summary": "Get signed upload link for plot photo"
+      }
+    },
+    "/projects/{id}/rules": {
+      "get": {
+        "summary": "Setbacks, FAR, buildable area, sources and fallback flags"
+      }
+    },
+    "/projects/{id}/generate": {
+      "post": {
+        "summary": "Start layout generation"
+      }
+    },
+    "/jobs/{id}": {
+      "get": {
+        "summary": "Job status, stage and error"
+      }
+    },
+    "/jobs/{id}/events": {
+      "get": {
+        "summary": "Live progress SSE stream"
+      }
+    },
+    "/projects/{id}/layouts": {
+      "get": {
+        "summary": "Ranked candidates with scores"
+      }
+    },
+    "/projects/{id}/layouts/{layoutId}/select": {
+      "post": {
+        "summary": "Create building model from candidate"
+      }
+    },
+    "/projects/{id}/model": {
+      "get": {
+        "summary": "Latest building model"
+      }
+    },
+    "/projects/{id}/versions": {
+      "get": {
+        "summary": "Version history"
+      }
+    },
+    "/projects/{id}/versions/{v}": {
+      "get": {
+        "summary": "Read a version"
+      }
+    },
+    "/projects/{id}/versions/{v}/restore": {
+      "post": {
+        "summary": "Restore as a new version"
+      }
+    },
+    "/projects/{id}/model/edits": {
+      "post": {
+        "summary": "Apply wall, room or opening edits against base_version"
+      }
+    },
+    "/projects/{id}/chat": {
+      "post": {
+        "summary": "Turn a request into proposed edits"
+      }
+    },
+    "/projects/{id}/chat/{proposalId}/apply": {
+      "post": {
+        "summary": "Apply chat proposal"
+      }
+    },
+    "/projects/{id}/plans/{level}": {
+      "get": {
+        "summary": "2D plan geometry for a floor"
+      }
+    },
+    "/projects/{id}/vastu": {
+      "get": {
+        "summary": "Room scores and reasons"
+      }
+    },
+    "/projects/{id}/structure": {
+      "get": {
+        "summary": "Column grid and slab draft, paid plans"
+      }
+    },
+    "/projects/{id}/scene": {
+      "get": {
+        "summary": "3D scene data, paid plans"
+      }
+    },
+    "/projects/{id}/estimate": {
+      "get": {
+        "summary": "Totals, range, margin, GST and cost per sq ft"
+      }
+    },
+    "/projects/{id}/boq": {
+      "get": {
+        "summary": "BOQ lines with quantity, rate, amount and rate date"
+      }
+    },
+    "/projects/{id}/estimate/settings": {
+      "patch": {
+        "summary": "Finish level, margin, contingency"
+      }
+    },
+    "/projects/{id}/estimate/overrides": {
+      "put": {
+        "summary": "User custom rates"
+      }
+    },
+    "/projects/{id}/exports": {
+      "post": {
+        "summary": "Make plan PDF, report PDF or BOQ Excel"
+      }
+    },
+    "/exports/{id}": {
+      "get": {
+        "summary": "Export status and download link"
+      }
+    },
+    "/projects/{id}/shares": {
+      "post": {
+        "summary": "Create read-only link with expiry"
+      }
+    },
+    "/shares/{id}": {
+      "delete": {
+        "summary": "Revoke share link"
+      }
+    },
+    "/public/shares/{token}": {
+      "get": {
+        "summary": "View shared project without login"
+      }
+    },
+    "/plans": {
+      "get": {
+        "summary": "Plans, prices and limits"
+      }
+    },
+    "/subscriptions": {
+      "post": {
+        "summary": "Start checkout"
+      }
+    },
+    "/subscriptions/current": {
+      "get": {
+        "summary": "Current subscription status"
+      }
+    },
+    "/subscriptions/current/change": {
+      "post": {
+        "summary": "Upgrade or downgrade"
+      }
+    },
+    "/subscriptions/current/cancel": {
+      "post": {
+        "summary": "Cancel at period end"
+      }
+    },
+    "/invoices": {
+      "get": {
+        "summary": "GST invoices"
+      }
+    },
+    "/webhooks/payments": {
+      "post": {
+        "summary": "Signed payment gateway webhook"
+      }
+    },
+    "/admin/rate-tables": {
+      "get": {
+        "summary": "List rate tables"
+      },
+      "post": {
+        "summary": "Upload district rates"
+      }
+    },
+    "/admin/rate-tables/{id}/publish": {
+      "post": {
+        "summary": "Publish rate table"
+      }
+    },
+    "/admin/rule-sets": {
+      "get": {
+        "summary": "List rule sets"
+      },
+      "post": {
+        "summary": "Create rule set"
+      }
+    },
+    "/admin/rule-sets/{id}/publish": {
+      "post": {
+        "summary": "Publish rule set"
+      }
+    },
+    "/admin/accounts": {
+      "get": {
+        "summary": "List accounts"
+      },
+      "patch": {
+        "summary": "Verify or suspend account"
+      }
+    },
+    "/admin/reviews": {
+      "get": {
+        "summary": "Engineer review queue"
+      },
+      "post": {
+        "summary": "Submit review verdict"
+      }
+    },
+    "/admin/costs": {
+      "get": {
+        "summary": "AI tokens and cost per project"
+      }
+    }
+  }
+}
